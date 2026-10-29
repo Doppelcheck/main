@@ -58,15 +58,20 @@ export const SettingsSchema = z.object({
     .enum(["anthropic", "openai", "google", "ollama", "openai-compatible"])
     .default("anthropic"),
 
-  anthropic: ProviderConfigSchemas.anthropic.default({}),
-  openai: ProviderConfigSchemas.openai.default({}),
-  google: ProviderConfigSchemas.google.default({}),
-  ollama: ProviderConfigSchemas.ollama.default({}),
-  openaiCompatible: ProviderConfigSchemas.openaiCompatible.default({}),
+  // `.prefault({})` — not `.default({})`. Since zod 4 a `.default()` value is
+  // handed back AS IS without being parsed by the schema, so `{}` would have
+  // produced an EMPTY provider config instead of one filled from the per-field
+  // defaults, silently losing every model name and base URL on a fresh install.
+  // `.prefault()` keeps the pre-4 behaviour: the value is run THROUGH the schema.
+  anthropic: ProviderConfigSchemas.anthropic.prefault({}),
+  openai: ProviderConfigSchemas.openai.prefault({}),
+  google: ProviderConfigSchemas.google.prefault({}),
+  ollama: ProviderConfigSchemas.ollama.prefault({}),
+  openaiCompatible: ProviderConfigSchemas.openaiCompatible.prefault({}),
 
   braveApiKey: z.string().default(""),
   factCheckApiKey: z.string().default(""),
-  customUrls: z.array(z.string().url()).default([]),
+  customUrls: z.array(z.url()).default([]),
   maxClaims: z.number().int().min(1).max(10).default(5),
   uiLanguage: z.enum(["auto", "en", "de"]).default("auto"),
   showDebugLogs: z.boolean().default(false),
