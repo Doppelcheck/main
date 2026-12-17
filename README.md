@@ -1,5 +1,9 @@
 # DoppelCheck
 
+[![CI](https://github.com/Doppelcheck/main/actions/workflows/ci.yml/badge.svg)](https://github.com/Doppelcheck/main/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Doppelcheck/main)](https://github.com/Doppelcheck/main/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A critical-thinking sidekick for the open web. DoppelCheck reads the article you're on, isolates the most load-bearing factual claims, then — claim by claim — checks them against existing fact-check databases and independent sources, and shows where they agree, where they disagree, and what the disagreement actually says.
 
 It's a browser extension. There is no server, no Docker, no Ollama, nothing to install on your machine beyond the extension itself. Page content stays on-device by default.
