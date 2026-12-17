@@ -10,7 +10,11 @@ It's a browser extension. There is no server, no Docker, no Ollama, nothing to i
 
 DoppelCheck targets Chromium browsers (Chrome, Edge, Brave, Arc, Opera) on Windows / macOS / Linux / ChromeOS, plus Firefox 128+.
 
-### From source (until the Web Store listing is published)
+### Download a release (until the Web Store listing is published)
+
+Grab the built `.zip` for your browser from the [latest release](https://github.com/Doppelcheck/main/releases/latest) and unzip it — no build step needed.
+
+### From source
 
 ```bash
 git clone https://github.com/Doppelcheck/main doppelcheck
